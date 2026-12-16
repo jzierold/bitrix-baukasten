@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Bitrix-Design",
-  "version": "2.2",
+  "version": "2.3",
   "description": "Gibt Bitrix24 dein eigenes Design. Liest nur die Datei design.css aus diesem Ordner und sendet nichts.",
   "icons": { "128": "icon.png" },
   "content_scripts": [

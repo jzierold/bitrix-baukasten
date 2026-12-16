@@ -36,19 +36,34 @@ Schreib die Einstellungen nach `%USERPROFILE%\Bitrix-Design\mein-design.json` (U
 
 ### 4. Live ausprobieren, vor dem Installieren
 
-Das Design steckt nach dem Bauen im Baukasten. Dort sieht die Person Bewegung und Hover-Effekte in einer Bitrix-Vorschau, ohne dass etwas installiert ist.
+Das Design steckt nach dem Bauen im Baukasten. Dort sieht die Person Bewegung und Hover-Effekte in einer Bitrix-Vorschau, ohne dass etwas installiert ist. Der Baukasten ist direkt mit dir verbunden: Sie muss nichts herunterladen und nichts in den Chat kopieren.
 
-1. Öffne `Baukasten.html`:
-   - Hast du den eingebauten Browser (Werkzeuge `mcp__Claude_Browser__*`), dann dort mit `navigate` und der Adresse `file:///C:/…/Baukasten.html` (Leerzeichen als `%20`). Ist er nicht sichtbar, blende ihn mit `mcp__ccd_view__show_pane` ein.
+1. Starte `skripte\live.ps1` **im Hintergrund** (`run_in_background: true`), Befehl siehe unten. Die erste Zeile der Ausgabe nennt die Adresse, meist `http://localhost:47831/`. Das Skript läuft nur auf diesem Rechner.
+2. Öffne diese Adresse:
+   - Hast du den eingebauten Browser (Werkzeuge `mcp__Claude_Browser__*`), dann dort mit `navigate`. Ist er nicht sichtbar, blende ihn mit `mcp__ccd_view__show_pane` ein.
    - Sonst mit `Start-Process` im normalen Browser.
-   - War der Baukasten schon offen, lade ihn nach jedem Bauen neu.
-2. Sag der Person, was sie ausprobieren kann: oben rechts „Vorschau groß“ anklicken, dann mit der Maus über Profilbilder, Reaktionen, Menü, Nachrichten und Aufgabenkarten fahren. Über „Einstellungen zeigen“ kann sie links alles selbst ändern.
-3. Frag, ob du es so installieren sollst oder was anders werden soll.
-4. **Änderungen übernehmen:** Hol vor jedem Nachbessern und vor dem Installieren den Stand aus dem Baukasten, sonst gehen Änderungen der Person beim Neuladen verloren. Im eingebauten Browser mit `javascript_tool` und `bitrixDesign()`. Weicht `einstellungen` von `mein-design.json` ab, übernimm die Werte, behalte `von` und `notiz` und bau neu. Ist `bildGetauscht` wahr, lass dir das neue Bild im Chat geben. Im normalen Browser klickt die Person stattdessen auf „Design speichern“, und du installierst `bitrix-design.css` aus ihren Downloads.
+3. Sag der Person kurz, was sie tun kann, und beende dann deinen Zug ohne Auswahlfenster:
+   - oben rechts „Vorschau groß“ anklicken und mit der Maus über Profilbilder, Reaktionen, Menü, Nachrichten und Aufgabenkarten fahren
+   - links alles selbst ändern
+   - Gefällt es: auf **„So installieren“** klicken. Soll noch etwas anders werden: Wunsch in das Feld darüber schreiben und abschicken. Du machst danach von selbst weiter.
+4. Beim Klick endet das Skript, und du wirst automatisch geweckt. Lies seine Ausgabe. `mein-design.json` enthält dann schon alles, was die Person im Baukasten geändert hat:
+
+| Ausgabe | Das tust du |
+|---|---|
+| `AKTION: installieren` | Das ist die Zustimmung. Neu bauen, dann gleich Schritt 5, ohne noch einmal zu fragen. |
+| `AKTION: aendern` | Den Text hinter `WUNSCH:` in `mein-design.json` umsetzen, neu bauen, `live.ps1` wieder im Hintergrund starten. Die offene Seite lädt von selbst neu. Sag in einem Satz, was jetzt anders ist. |
+| `AKTION: pause` | Die Seite ist zu. Frag kurz, ob du sie noch einmal öffnen sollst. Der letzte Stand liegt in `live-design.json`. |
+| `AKTION: nicht-geoeffnet` | Adresse noch einmal öffnen, `live.ps1` vorher neu starten. |
+| `AKTION: ersetzt` | Nichts tun. |
+
+   Steht eine Zeile `BILD:` dabei, nimm beim Bauen die dort genannte Datei für `-Bild`. `-FarbenAusBild` weglassen, sonst sind die Farben der Person weg.
+5. **Schreibt die Person stattdessen im Chat**, gilt das genauso. Ihr aktueller Stand liegt immer in `%USERPROFILE%\Bitrix-Design\live-design.json`. Übernimm ihn zuerst nach `mein-design.json`, dann ändern und bauen. Läuft `live.ps1` noch, musst du es nicht neu starten, die Seite lädt nach dem Bauen selbst neu. Steht dort `"bildNeu":true`, hat sie das Bild gewechselt: Nimm `bild-aus-baukasten.jpg` aus demselben Ordner und lass das Feld beim Übernehmen weg.
+
+Startet `live.ps1` nicht (`PROBLEM`), öffne `Baukasten.html` direkt. Dann klickt die Person auf „Design speichern“, und du installierst `bitrix-design.css` aus ihren Downloads.
 
 ### 5. Installieren
 
-1. Installieren, sobald die Person zustimmt. Danach drückt sie in Bitrix Strg+R, im Browser F5.
+1. Installieren, sobald die Person im Baukasten auf „So installieren“ klickt oder im Chat zustimmt. Danach drückt sie in Bitrix Strg+R, im Browser F5.
 2. **Nur beim ersten Mal und nur für den Browser:** die vier Klicks unten erklären und warten, bis sie erledigt sind.
 3. **Kontrollieren:** Wenn du Chrome bedienen kannst und die Person Bitrix im Browser nutzt, Bitrix in einem neuen Tab öffnen und ansehen. Sonst um einen Screenshot bitten.
 
@@ -56,6 +71,7 @@ Das Design steckt nach dem Bauen im Baukasten. Dort sieht die Person Bewegung un
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File skripte\bauen.ps1 -Konfig "$env:USERPROFILE\Bitrix-Design\mein-design.json" -Ausgabe "$env:USERPROFILE\Bitrix-Design\bitrix-design.css" -Vorschau "$env:USERPROFILE\Bitrix-Design\vorschau.png"
+powershell -NoProfile -ExecutionPolicy Bypass -File skripte\live.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File skripte\installieren.ps1 -Css "$env:USERPROFILE\Bitrix-Design\bitrix-design.css" -Nur Beides
 ```
 
@@ -154,6 +170,7 @@ Im Baukasten auf „Weitergeben“ klicken, Namen und Wünsche eintragen. Die he
 
 | Problem | Lösung |
 |---|---|
+| Im Baukasten steht „Verbindung unterbrochen“ | `live.ps1` neu im Hintergrund starten, die Seite verbindet sich von selbst wieder. Der letzte Stand liegt in `live-design.json`. |
 | Nichts ändert sich | Desktop: Strg+R. Browser: F5, dann prüfen, ob die Erweiterung eingeschaltet ist. |
 | Eine Stelle hat die falsche Farbe oder ist schlecht lesbar | Im Browser die Klasse der Stelle ermitteln, passende Regel in `extra` ergänzen, neu bauen. Farben über `var(--n2)`, `var(--n3)` (Flächen), `var(--t1)`, `var(--t3)` (Text) und `var(--g2)` (Akzent) holen. Die Namen gelten hell und dunkel. |
 | Heller Modus, aber Teile von Bitrix sind dunkel | In Bitrix ist ein dunkles Thema eingestellt. Die Person soll dort ein helles wählen. |

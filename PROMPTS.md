@@ -10,6 +10,8 @@ Richte mir mein eigenes Bitrix-Design ein. Lies zuerst die CLAUDE.md in diesem O
 
 Claude fragt dich, ob du Vorschläge sehen oder ein eigenes Bild nehmen willst. Dein Bild ziehst du einfach in den Chat. Auf Wunsch liest Claude die Farben daraus ab.
 
+Der Baukasten ist dabei direkt mit Claude verbunden. Du änderst, was du willst, und klickst auf „So installieren“ oder schreibst einen Wunsch in das Feld darüber. Claude macht dann von selbst weiter. Herunterladen musst du nichts.
+
 Wenn du schon weißt, was du willst, häng es einfach an, zum Beispiel: „Ich hätte gern dunkles Grün mit Apricot und das Foto berge.jpg aus meinen Downloads als Hintergrund. Ich nutze Bitrix im Browser.“ Oder: „Hell, türkis wie am Meer, mit Korallenrot.“
 
 ## 2. Design ändern
@@ -30,7 +32,7 @@ In Bitrix ist eine Stelle in der falschen Farbe oder schlecht lesbar, siehe Scre
 
 ## 4. Eigenes Bild mit eigener Animation
 
-Den Auftrag kannst du dir auch im Baukasten kopieren: „Eigenes Bild“ wählen, bei der Animation „Eigene mit Claude Code“ einstellen. Dann sind deine Einstellungen schon dabei.
+Hat Claude den Baukasten für dich geöffnet, beauftragst du das direkt dort. Sonst kannst du dir den Auftrag im Baukasten kopieren: „Eigenes Bild“ wählen, bei der Animation „Eigene mit Claude Code“ einstellen. Dann sind deine Einstellungen schon dabei.
 
 ```
 Bau mir für mein Bitrix-Design eine eigene Animation über meinem Hintergrundbild. Lies zuerst die CLAUDE.md in diesem Ordner, vor allem „Eigene Animation“. Sieh dir das Bild an und schlag mir zwei oder drei Ideen vor, bevor du baust. Speichere das Ergebnis auch im Baukasten. Mein Bild liegt hier:
