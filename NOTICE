@@ -1,0 +1,8 @@
+This project includes work from skomaroh/bitrix24-dark-chat.
+https://github.com/skomaroh/bitrix24-dark-chat
+Original license: Apache License 2.0; see LICENSE.
+Modified on 2026-11-11 for desktop chat and task interface compatibility.
+
+Also based on seatgimls/bitrix24-dark-theme.
+https://github.com/seatgimls/bitrix24-dark-theme
+Modified on 2026-12-16: new color system, configurable design builder, browser extension and scripts.
