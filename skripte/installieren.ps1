@@ -36,6 +36,8 @@ if ($Nur -ne 'Browser') {
   if (Test-Path -LiteralPath $desktop) {
     if ((Test-Path -LiteralPath $ziel) -and -not (Test-Eigen $ziel)) { Copy-Item -LiteralPath $ziel -Destination (Join-Path $sicher 'user_style-vorher.css') -Force; 'DESKTOP: bisherige user_style.css gesichert.' }
     Copy-Item -LiteralPath $Css -Destination $ziel -Force
+    # Eingeschobene Seiten bekommen das Design im Desktop-Programm nicht. Diese Schalter gelten nur dort, siehe zusatz.css.
+    [IO.File]::AppendAllText($ziel, "`n:root { --fenster-dunkel: invert(1) hue-rotate(180deg) brightness(1.4); --fenster-mischen: screen; }`n")
     'DESKTOP: installiert. In Bitrix Strg+R druecken.'
   } else { 'DESKTOP: Bitrix-Desktop-Programm nicht gefunden, uebersprungen.' }
 }
